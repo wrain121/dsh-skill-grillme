@@ -1,6 +1,6 @@
-# grillme — 苏格拉底式深度访谈技能
+# dsh-skill-grillme — 苏格拉底式深度访谈技能
 
-> 一个 DSH skill：把你**早就知道、却还没说清楚**的东西问出来。
+> 一个 DSH 技能，也是一个可一键安装的 DSH 插件包：把你**早就知道、却还没说清楚**的东西问出来。
 
 不是给你答案，而是问出你自己从没问过自己的问题。
 
@@ -10,7 +10,7 @@
 
 这个仓库做的是**借骨架 + 改进 + 落进 DSH**：
 
-- 交付形态从 Claude Code plugin（marketplace / plugin.json）改成 **DSH skill**：一份 `SKILL.md`，放进 `~/.dsh/skills/` 即生效
+- 交付形态从 Claude Code plugin（marketplace / plugin.json）改成 **DSH 技能 + 可安装包**：一份 `SKILL.md` 放进 `~/.dsh/skills/` 即生效，同时做成 DSH bundle 包，能像插件一样一键装
 - 交互换成 DSH 的 `ask_user_question`，**一次只问一个问题**（多选 + 自定义输入），而不是一口气抛一串
 - 触发词重写为中文口语（"拷问我""把我问透""帮我理清楚"），去掉原版里用不上的俄语/英文触发
 - 补了原版没写的**回答异常处理**：答"不知道"是回避还是真不懂、不耐烦怎么办、答案自相矛盾怎么办
@@ -50,7 +50,27 @@
 
 ## 安装
 
-技能就是一份 `SKILL.md`。放到 DSH 的技能目录即可：
+两种方式，装的是同一个技能。**推荐第一种**：不用碰磁盘，不占用户技能目录，卸载干净。
+
+### 方式一：当 DSH 插件包安装（推荐）
+
+这个仓库同时是一个 DSH bundle 包。在 DSH 里让 agent 用 `plugin_manager` 安装：
+
+```
+install_bundle  target = git+https://github.com/wrain121/dsh-skill-grillme
+```
+
+安装后 `index.js` 会在**全局技能层**注册 `grillme`——所有预设、所有会话都能用，重启后依然有效。卸载：
+
+```
+remove_bundle  target = dsh-skill-grillme
+```
+
+> 也可以用 DSH 的插件市场「从 Git 安装」入口，填同一个地址。
+
+### 方式二：当普通技能文件用
+
+只想要那份 `SKILL.md`，不需要插件机制：
 
 ```powershell
 # Windows
@@ -62,7 +82,31 @@ git clone https://github.com/wrain121/dsh-skill-grillme.git "$env:USERPROFILE\.d
 git clone https://github.com/wrain121/dsh-skill-grillme.git ~/.dsh/skills/grillme
 ```
 
-或手动新建 `~/.dsh/skills/grillme/SKILL.md`，把仓库里的文件贴进去。重启 DSH 后技能自动出现在技能列表里。
+或手动新建 `~/.dsh/skills/grillme/SKILL.md`，把仓库里的文件贴进去。重启 DSH 后技能出现在技能列表里。
+
+### 两种方式的区别
+
+| | 插件包 | 技能文件 |
+|---|---|---|
+| 安装位置 | DSH 配置（profile）+ node_modules | `~/.dsh/skills/grillme/` |
+| 生效范围 | 全局，任何预设 | 用户级，技能目录 |
+| 升级 | `remove_bundle` 后重装 | `git pull` |
+| 需要 Node 包机制 | 是 | 否 |
+
+两种都装时**不会叠加，只会有一个生效**：同名技能按「就近层优先」合并，`~/.dsh/skills/grillme/` 里的副本属于更近的用户层，会盖住插件注册的那份。所以只装一种；装了插件就去掉技能目录里的同名文件夹（或改名移到别的目录），否则你 `git pull` 了插件版却还是读到旧副本。
+
+## 文件结构
+
+```
+SKILL.md            # 技能本体，两种安装方式读的是同一个文件
+index.js            # 插件宿主端：把 SKILL.md 注册成全局 runtime 技能
+cordis.patch.yml    # bundle 清单：插入一行 grillme 插件
+package.json        # 包声明 + dsh.bundle.patch 指向
+locale/zh.json      # 插件市场的标题/简介（中文）
+locale/en.json      # 同上（英文）
+docs/DETAIL.md      # 插件详情页
+icon.svg            # 插件图标
+```
 
 ## 怎么用
 

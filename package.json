@@ -1,0 +1,38 @@
+{
+  "name": "dsh-skill-grillme",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "苏格拉底式深度访谈技能，以及把 grillme 带进 DeepSeek Harness 的一键安装包。",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "skill",
+    "interview",
+    "socratic"
+  ],
+  "dsh": {
+    "id": "grillme",
+    "name": "Grillme",
+    "version": "1.1.0",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

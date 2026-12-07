@@ -1,0 +1,5 @@
+# Grillme bundle patch: one host row whose index.js registers SKILL.md as a
+# runtime skill in the global layer, so every preset and session can call it.
+- insert:
+    - id: grillme
+      name: dsh-skill-grillme

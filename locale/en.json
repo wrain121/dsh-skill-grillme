@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Grillme",
+    "description": "Socratic deep interview: one question at a time until your idea is fully articulated. Installs a global grillme skill available in every session.",
+    "detail": "docs/DETAIL.md"
+  }
+}
